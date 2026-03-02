@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 import User from "../models/User"
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken"
+import getToken from "../utils/jwt";
 
 export const createUser = async (req: Request, res: Response) => {
     try {
@@ -81,6 +82,30 @@ export const loginUser = async (req: Request, res: Response) => {
             message: "Logged in successfully",
             token
         })
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: (error as Error).message
+        })
+    }
+}
+
+export const userProfile = async (req: Request, res: Response) => {
+    try {
+        const decoded = getToken(req);
+
+        const user = await User.findById(decoded.id).select("-password")
+
+        if (!user) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        res.status(200).json({
+            success: true,
+            user,
+        });
+
 
     } catch (error) {
         res.status(500).json({
