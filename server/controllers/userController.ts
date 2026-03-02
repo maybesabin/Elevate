@@ -3,6 +3,7 @@ import User from "../models/User"
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken"
 import getToken from "../utils/jwt";
+import { Role } from "../types/types";
 
 export const createUser = async (req: Request, res: Response) => {
     try {
@@ -15,7 +16,7 @@ export const createUser = async (req: Request, res: Response) => {
             })
         }
 
-        const existingUser = await User.findOne({ email });
+        const existingUser = await User.findOne({ email, role: "user" });
         if (existingUser) {
             return res.status(400).json({
                 success: false,
@@ -53,7 +54,7 @@ export const loginUser = async (req: Request, res: Response) => {
             })
         }
 
-        const user = await User.findOne({ email })
+        const user = await User.findOne({ email, role: "user" })
 
         if (!user) {
             return res.status(400).json({
@@ -94,6 +95,13 @@ export const loginUser = async (req: Request, res: Response) => {
 export const userProfile = async (req: Request, res: Response) => {
     try {
         const decoded = getToken(req);
+
+        if (decoded.role !== Role.USER) {
+            return res.status(403).json({
+                success: false,
+                message: "Access denied. Users only.",
+            });
+        }
 
         const user = await User.findById(decoded.id).select("-password")
 
