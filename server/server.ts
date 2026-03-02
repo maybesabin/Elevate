@@ -4,6 +4,7 @@ import cors from "cors";
 import { connectDB } from "./utils/db";
 import userRoutes from "./routes/userRoutes";
 import adminRoutes from "./routes/adminRoutes";
+import productRoutes from "./routes/productRoutes";
 
 dotenv.config();
 const app = express();
@@ -23,6 +24,9 @@ app.use("/api/user", userRoutes)
 
 //admin routes
 app.use("/api/admin", adminRoutes);
+
+//product routes
+app.use("/api/product", productRoutes);
 
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);

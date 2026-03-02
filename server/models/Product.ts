@@ -1,5 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 import { IProduct } from "../types/product";
+import { MainCategory } from "../types/types";
 
 const ProductSchema: Schema<IProduct> = new mongoose.Schema({
     name: { type: String, required: true, unique: true },
@@ -24,7 +25,17 @@ const ProductSchema: Schema<IProduct> = new mongoose.Schema({
             message: "At least one category is required."
         }
     },
-    category: { type: String, required: true },
+    category: {
+        main: {
+            type: String,
+            enum: Object.values(MainCategory),
+            required: true
+        },
+        sub: {
+            type: Schema.Types.Mixed,
+            required: true
+        }
+    },
     variants: [{
         type: Schema.Types.ObjectId,
         required: true,
