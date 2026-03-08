@@ -5,6 +5,7 @@ import { connectDB } from "./utils/db";
 import userRoutes from "./routes/userRoutes";
 import adminRoutes from "./routes/adminRoutes";
 import productRoutes from "./routes/productRoutes";
+import variantRoutes from "./routes/variantRoutes"
 
 dotenv.config();
 const app = express();
@@ -27,6 +28,9 @@ app.use("/api/admin", adminRoutes);
 
 //product routes
 app.use("/api/product", productRoutes);
+
+//variant routes
+app.use("/api/product", variantRoutes);
 
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);

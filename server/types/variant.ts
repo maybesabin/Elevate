@@ -1,7 +1,7 @@
 import { Types } from "mongoose";
 import { VariantAttributes } from "./types";
 
-export interface Variant {
+export interface IVariant {
     id: Types.ObjectId;
     productId: Types.ObjectId;
     price: number;

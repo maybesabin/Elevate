@@ -1,6 +1,6 @@
 import { Types } from "mongoose";
 import { ProductCategory } from "./types";
-import { Variant } from "./variant";
+import { IVariant } from "./variant";
 
 export interface IProduct {
     id: Types.ObjectId;
@@ -9,7 +9,7 @@ export interface IProduct {
     images: string[];
     displayCategories: string[];
     category: ProductCategory;
-    variants: Variant[];
+    variants: Types.ObjectId[];
     createdAt: Date;
     updatedAt: Date;
 }
