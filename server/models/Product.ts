@@ -35,12 +35,7 @@ const ProductSchema: Schema<IProduct> = new mongoose.Schema({
             type: Schema.Types.Mixed,
             required: true
         }
-    },
-    variants: [{
-        type: Schema.Types.ObjectId,
-        required: true,
-        ref: "Variant"
-    }]
+    }
 }, {
     timestamps: true
 })

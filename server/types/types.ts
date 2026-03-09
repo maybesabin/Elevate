@@ -25,13 +25,13 @@ export enum Priority {
 }
 
 export interface ShoesCategory {
-    SOLE_MATERIAL: string;
-    HEEL_SHAPE: string;
+    soleMaterial: string;
+    heelShape: string;
 }
 
 export interface ClothingCategory {
-    FABRIC_TYPE: string;
-    FITTING_TYPE: string;
+    fabricType: string;
+    fittingType: string;
 }
 
 export enum MainCategory {

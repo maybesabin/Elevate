@@ -27,10 +27,10 @@ app.use("/api/user", userRoutes)
 app.use("/api/admin", adminRoutes);
 
 //product routes
-app.use("/api/product", productRoutes);
+app.use("/api/products", productRoutes);
 
 //variant routes
-app.use("/api/product", variantRoutes);
+app.use("/api/variants", variantRoutes);
 
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);

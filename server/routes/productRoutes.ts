@@ -3,7 +3,7 @@ import { createProduct, updateProduct } from "../controllers/productController";
 
 const router = express.Router();
 
-router.post("/add", createProduct);
+router.post("/", createProduct);
 router.patch("/update/:id", updateProduct);
 
 export default router;
